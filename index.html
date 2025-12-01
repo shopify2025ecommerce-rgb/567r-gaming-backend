@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>567R Gaming - Backend Setup Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-size: 32px;
+            margin: 40px 0 20px;
+            color: #ffd700;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin: 30px 0 15px;
+            color: #38ef7d;
+        }
+
+        .intro {
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #ffd700;
+        }
+
+        .code-block {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border: 2px solid #38ef7d;
+        }
+
+        pre {
+            margin: 0;
+            color: #38ef7d;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: rgba(255, 107, 107, 0.2);
+            border-left: 5px solid #ff6b6b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .success {
+            background: rgba(56, 239, 125, 0.2);
+            border-left: 5px solid #38ef7d;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .info {
+            background: rgba(79, 172, 254, 0.2);
+            border-left: 5px solid #4facfe;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            line-height: 1.8;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .file-structure {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: #38ef7d;
+            color: #1a1a2e;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            float: right;
+            margin-top: -10px;
+        }
+
+        .copy-btn:hover {
+            background: #2dd36f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        th {
+            background: rgba(255, 215, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 567R Gaming - Complete Backend Setup</h1>
+        <p class="intro">Transform your gaming platform into a real-money powerhouse with this comprehensive backend implementation guide.</p>
+
+        <div class="success">
+            <h3>📦 What You'll Get:</h3>
+            <ul class="checklist">
+                <li>Firebase Database Integration</li>
+                <li>Razorpay Payment Gateway</li>
+                <li>PayPal Integration</li>
+                <li>Node.js Backend Server</li>
+                <li>User Authentication System</li>
+                <li>KYC Verification System</li>
+                <li>Admin Dashboard</li>
+                <li>Transaction Management</li>
+                <li>Security & Encryption</li>
+            </ul>
+        </div>
+
+        <h2>📋 Prerequisites</h2>
+        <div class="step">
+            <h3>Required Accounts & Tools:</h3>
+            <ol>
+                <li><strong>Node.js</strong> - Download from <a href="https://nodejs.org" style="color: #38ef7d;">nodejs.org</a></li>
+                <li><strong>Firebase Account</strong> - Sign up at <a href="https://firebase.google.com" style="color: #38ef7d;">firebase.google.com</a></li>
+                <li><strong>Razorpay Account</strong> - Register at <a href="https://razorpay.com" style="color: #38ef7d;">razorpay.com</a></li>
+                <li><strong>PayPal Business Account</strong> - Create at <a href="https://paypal.com" style="color: #38ef7d;">paypal.com</a></li>
+                <li><strong>Code Editor</strong> - VS Code recommended</li>
+            </ol>
+        </div>
+
+        <h2>🗂️ Project Structure</h2>
+        <div class="file-structure">
+567r-gaming-backend/
+├── server.js                 # Main server file
+├── package.json             # Dependencies
+├── .env                     # Environment variables
+├── config/
+│   ├── firebase.js          # Firebase configuration
+│   ├── razorpay.js          # Razorpay setup
+│   └── paypal.js            # PayPal setup
+├── routes/
+│   ├── auth.js              # Authentication routes
+│   ├── payment.js           # Payment routes
+│   ├── game.js              # Game logic routes
+│   └── admin.js             # Admin routes
+├── models/
+│   ├── User.js              # User schema
+│   ├── Transaction.js       # Transaction schema
+│   └── Game.js              # Game history schema
+├── middleware/
+│   ├── auth.js              # Auth middleware
+│   └── kyc.js               # KYC verification
+└── utils/
+    ├── encryption.js        # Security utilities
+    └── validation.js        # Input validation
+        </div>
+
+        <h2>⚙️ Step 1: Initialize Node.js Project</h2>
+        <div class="step">
+            <h3>Create project and install dependencies:</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+# Create project directory
+mkdir 567r-gaming-backend
+cd 567r-gaming-backend
+
+# Initialize Node.js project
+npm init -y
+
+# Install dependencies
+npm install express cors dotenv
+npm install firebase-admin
+npm install razorpay
+npm install @paypal/checkout-server-sdk
+npm install bcryptjs jsonwebtoken
+npm install express-validator
+npm install multer cloudinary
+npm install nodemailer
+npm install mongoose</pre>
+            </div>
+        </div>
+
+        <h2>🔥 Step 2: Firebase Setup</h2>
+        <div class="step">
+            <h3>1. Create Firebase Project:</h3>
+            <ol>
+                <li>Go to <a href="https://console.firebase.google.com" style="color: #38ef7d;">Firebase Console</a></li>
+                <li>Click "Add Project" → Name it "567r-gaming"</li>
+                <li>Enable Google Analytics (optional)</li>
+                <li>Go to Project Settings → Service Accounts</li>
+                <li>Click "Generate New Private Key" → Save as <code>serviceAccountKey.json</code></li>
+            </ol>
+
+            <h3>2. Enable Firestore Database:</h3>
+            <ol>
+                <li>In Firebase Console → Build → Firestore Database</li>
+                <li>Click "Create Database"</li>
+                <li>Start in Production Mode</li>
+                <li>Choose location (closest to your users)</li>
+            </ol>
+
+            <h3>3. Firebase Configuration (config/firebase.js):</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const admin = require('firebase-admin');
+const serviceAccount = require('../serviceAccountKey.json');
+
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount),
+  databaseURL: "https://567r-gaming.firebaseio.com"
+});
+
+const db = admin.firestore();
+
+module.exports = { admin, db };</pre>
+            </div>
+
+            <h3>4. Database Schema:</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+// Collections Structure:
+
+users/
+  - userId (auto-generated)
+    - email: string
+    - phone: string
+    - name: string
+    - balance: number
+    - kycStatus: string (pending/verified/rejected)
+    - kycDocuments: object
+    - createdAt: timestamp
+    - lastLogin: timestamp
+
+transactions/
+  - transactionId (auto-generated)
+    - userId: string
+    - type: string (deposit/withdraw/bet/win)
+    - amount: number
+    - status: string (pending/completed/failed)
+    - paymentMethod: string
+    - paymentId: string
+    - timestamp: timestamp
+
+games/
+  - gameId (auto-generated)
+    - userId: string
+    - gameType: string
+    - betAmount: number
+    - winAmount: number
+    - result: object
+    - timestamp: timestamp
+
+kyc/
+  - userId: string
+    - documents: array
+    - status: string
+    - verifiedBy: string
+    - verifiedAt: timestamp</pre>
+            </div>
+        </div>
+
+        <h2>💳 Step 3: Razorpay Integration</h2>
+        <div class="step">
+            <h3>1. Get Razorpay API Keys:</h3>
+            <ol>
+                <li>Login to <a href="https://dashboard.razorpay.com" style="color: #38ef7d;">Razorpay Dashboard</a></li>
+                <li>Go to Settings → API Keys</li>
+                <li>Generate Test/Live Keys</li>
+                <li>Copy Key ID and Key Secret</li>
+            </ol>
+
+            <h3>2. Razorpay Configuration (config/razorpay.js):</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const Razorpay = require('razorpay');
+
+const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET
+});
+
+module.exports = razorpay;</pre>
+            </div>
+
+            <h3>3. Payment Routes (routes/payment.js):</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const express = require('express');
+const router = express.Router();
+const razorpay = require('../config/razorpay');
+const { db } = require('../config/firebase');
+const crypto = require('crypto');
+
+// Create Razorpay Order
+router.post('/create-order', async (req, res) => {
+  try {
+    const { amount, userId } = req.body;
+    
+    const options = {
+      amount: amount * 100, // Convert to paise
+      currency: 'INR',
+      receipt: `receipt_${Date.now()}`,
+      notes: { userId }
+    };
+
+    const order = await razorpay.orders.create(options);
+    
+    // Save to database
+    await db.collection('transactions').add({
+      userId,
+      type: 'deposit',
+      amount,
+      status: 'pending',
+      orderId: order.id,
+      paymentMethod: 'razorpay',
+      createdAt: new Date()
+    });
+
+    res.json({ success: true, order });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Verify Razorpay Payment
+router.post('/verify-payment', async (req, res) => {
+  try {
+    const { orderId, paymentId, signature, userId } = req.body;
+    
+    // Verify signature
+    const body = orderId + '|' + paymentId;
+    const expectedSignature = crypto
+      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+      .update(body.toString())
+      .digest('hex');
+
+    if (expectedSignature === signature) {
+      // Payment verified - Update user balance
+      const transactionRef = await db.collection('transactions')
+        .where('orderId', '==', orderId)
+        .get();
+      
+      const transaction = transactionRef.docs[0];
+      const amount = transaction.data().amount;
+      
+      // Update transaction status
+      await transaction.ref.update({
+        status: 'completed',
+        paymentId,
+        completedAt: new Date()
+      });
+      
+      // Update user balance
+      const userRef = db.collection('users').doc(userId);
+      await userRef.update({
+        balance: admin.firestore.FieldValue.increment(amount)
+      });
+
+      res.json({ success: true, message: 'Payment verified' });
+    } else {
+      res.status(400).json({ success: false, message: 'Invalid signature' });
+    }
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Withdraw Money
+router.post('/withdraw', async (req, res) => {
+  try {
+    const { userId, amount, accountDetails } = req.body;
+    
+    // Check user balance
+    const userDoc = await db.collection('users').doc(userId).get();
+    const user = userDoc.data();
+    
+    if (user.balance < amount) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Insufficient balance' 
+      });
+    }
+    
+    // Check KYC status
+    if (user.kycStatus !== 'verified') {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'KYC verification required' 
+      });
+    }
+    
+    // Create payout
+    const payout = await razorpay.payouts.create({
+      account_number: process.env.RAZORPAY_ACCOUNT_NUMBER,
+      amount: amount * 100,
+      currency: 'INR',
+      mode: 'IMPS',
+      purpose: 'payout',
+      fund_account: {
+        account_type: 'bank_account',
+        bank_account: accountDetails
+      }
+    });
+    
+    // Deduct from user balance
+    await userDoc.ref.update({
+      balance: admin.firestore.FieldValue.increment(-amount)
+    });
+    
+    // Save transaction
+    await db.collection('transactions').add({
+      userId,
+      type: 'withdraw',
+      amount,
+      status: 'completed',
+      payoutId: payout.id,
+      createdAt: new Date()
+    });
+
+    res.json({ success: true, message: 'Withdrawal successful' });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+module.exports = router;</pre>
+            </div>
+        </div>
+
+        <h2>🅿️ Step 4: PayPal Integration</h2>
+        <div class="step">
+            <h3>1. Get PayPal Credentials:</h3>
+            <ol>
+                <li>Login to <a href="https://developer.paypal.com" style="color: #38ef7d;">PayPal Developer</a></li>
+                <li>Go to Dashboard → My Apps & Credentials</li>
+                <li>Create App → Get Client ID and Secret</li>
+            </ol>
+
+            <h3>2. PayPal Configuration (config/paypal.js):</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const paypal = require('@paypal/checkout-server-sdk');
+
+function environment() {
+  let clientId = process.env.PAYPAL_CLIENT_ID;
+  let clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+
+  return process.env.NODE_ENV === 'production'
+    ? new paypal.core.LiveEnvironment(clientId, clientSecret)
+    : new paypal.core.SandboxEnvironment(clientId, clientSecret);
+}
+
+function client() {
+  return new paypal.core.PayPalHttpClient(environment());
+}
+
+module.exports = { client };</pre>
+            </div>
+
+            <h3>3. PayPal Payment Routes:</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+// Add to routes/payment.js
+
+const paypalClient = require('../config/paypal').client;
+const paypal = require('@paypal/checkout-server-sdk');
+
+// Create PayPal Order
+router.post('/paypal/create-order', async (req, res) => {
+  try {
+    const { amount, userId } = req.body;
+    
+    const request = new paypal.orders.OrdersCreateRequest();
+    request.prefer("return=representation");
+    request.requestBody({
+      intent: 'CAPTURE',
+      purchase_units: [{
+        amount: {
+          currency_code: 'USD',
+          value: amount
+        }
+      }]
+    });
+
+    const order = await paypalClient().execute(request);
+    
+    // Save to database
+    await db.collection('transactions').add({
+      userId,
+      type: 'deposit',
+      amount,
+      status: 'pending',
+      orderId: order.result.id,
+      paymentMethod: 'paypal',
+      createdAt: new Date()
+    });
+
+    res.json({ success: true, orderId: order.result.id });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Capture PayPal Payment
+router.post('/paypal/capture-order', async (req, res) => {
+  try {
+    const { orderId, userId } = req.body;
+    
+    const request = new paypal.orders.OrdersCaptureRequest(orderId);
+    const capture = await paypalClient().execute(request);
+    
+    if (capture.result.status === 'COMPLETED') {
+      const amount = parseFloat(capture.result.purchase_units[0].amount.value);
+      
+      // Update transaction
+      const transactionRef = await db.collection('transactions')
+        .where('orderId', '==', orderId)
+        .get();
+      
+      await transactionRef.docs[0].ref.update({
+        status: 'completed',
+        completedAt: new Date()
+      });
+      
+      // Update user balance
+      await db.collection('users').doc(userId).update({
+        balance: admin.firestore.FieldValue.increment(amount)
+      });
+
+      res.json({ success: true, message: 'Payment captured' });
+    }
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});</pre>
+            </div>
+        </div>
+
+        <h2>🔐 Step 5: Authentication System</h2>
+        <div class="step">
+            <h3>Authentication Routes (routes/auth.js):</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const express = require('express');
+const router = express.Router();
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const { db, admin } = require('../config/firebase');
+
+// User Registration
+router.post('/signup', async (req, res) => {
+  try {
+    const { email, password, name, phone } = req.body;
+    
+    // Check if user exists
+    const existingUser = await db.collection('users')
+      .where('email', '==', email)
+      .get();
+    
+    if (!existingUser.empty) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Email already registered' 
+      });
+    }
+    
+    // Hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
+    
+    // Create user
+    const userRef = await db.collection('users').add({
+      email,
+      password: hashedPassword,
+      name,
+      phone,
+      balance: 0,
+      kycStatus: 'pending',
+      createdAt: new Date(),
+      lastLogin: new Date()
+    });
+    
+    // Generate JWT token
+    const token = jwt.sign(
+      { userId: userRef.id, email },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+    
+    res.json({ 
+      success: true, 
+      token, 
+      userId: userRef.id,
+      message: 'Account created successfully' 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// User Login
+router.post('/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    
+    // Find user
+    const userSnapshot = await db.collection('users')
+      .where('email', '==', email)
+      .get();
+    
+    if (userSnapshot.empty) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Invalid credentials' 
+      });
+    }
+    
+    const userDoc = userSnapshot.docs[0];
+    const user = userDoc.data();
+    
+    // Verify password
+    const validPassword = await bcrypt.compare(password, user.password);
+    
+    if (!validPassword) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Invalid credentials' 
+      });
+    }
+    
+    // Update last login
+    await userDoc.ref.update({ lastLogin: new Date() });
+    
+    // Generate token
+    const token = jwt.sign(
+      { userId: userDoc.id, email },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+    
+    res.json({ 
+      success: true, 
+      token, 
+      userId: userDoc.id,
+      user: {
+        name: user.name,
+        email: user.email,
+        balance: user.balance,
+        kycStatus: user.kycStatus
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Get User Profile
+router.get('/profile/:userId', async (req, res) => {
+  try {
+    const userDoc = await db.collection('users')
+      .doc(req.params.userId)
+      .get();
+    
+    if (!userDoc.exists) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'User not found' 
+      });
+    }
+    
+    const user = userDoc.data();
+    delete user.password; // Don't send password
+    
+    res.json({ success: true, user });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+module.exports = router;</pre>
+            </div>
+        </div>
+
+        <h2>📄 Step 6: KYC Verification System</h2>
+        <div class="step">
+            <h3>KYC Routes (routes/kyc.js):</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const express = require('express');
+const router = express.Router();
+const multer = require('multer');
+const cloudinary = require('cloudinary').v2;
+const { db } = require('../config/firebase');
+
+// Configure Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+});
+
+// Configure Multer
+const upload = multer({ dest: 'uploads/' });
+
+// Submit KYC Documents
+router.post('/submit', upload.array('documents', 3), async (req, res) => {
+  try {
+    const { userId, documentType, documentNumber } = req.body;
+    
+    // Upload documents to Cloudinary
+    const uploadPromises = req.files.map(file => 
+      cloudinary.uploader.upload(file.path, {
+        folder: `kyc/${userId}`
+      })
+    );
+    
+    const uploadResults = await Promise.all(uploadPromises);
+    const documentUrls = uploadResults.map(result => result.secure_url);
+    
+    // Save KYC data
+    await db.collection('kyc').doc(userId).set({
+      userId,
+      documentType,
+      documentNumber,
+      documents: documentUrls,
+      status: 'pending',
+      submittedAt: new Date()
+    });
+    
+    // Update user KYC status
+    await db.collection('users').doc(userId).update({
+      kycStatus: 'pending'
+    });
+    
+    res.json({ 
+      success: true, 
+      message: 'KYC documents submitted successfully' 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Verify KYC (Admin only)
+router.post('/verify', async (req, res) => {
+  try {
+    const { userId, status, adminId } = req.body;
+    
+    // Update KYC status
+    await db.collection('kyc').doc(userId).update({
+      status,
+      verifiedBy: adminId,
+      verifiedAt: new Date()
+    });
+    
+    // Update user KYC status
+    await db.collection('users').doc(userId).update({
+      kycStatus: status
+    });
+    
+    res.json({ 
+      success: true, 
+      message: `KYC ${status}` 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Get KYC Status
+router.get('/status/:userId', async (req, res) => {
+  try {
+    const kycDoc = await db.collection('kyc')
+      .doc(req.params.userId)
+      .get();
+    
+    if (!kycDoc.exists) {
+      return res.json({ 
+        success: true, 
+        status: 'not_submitted' 
+      });
+    }
+    
+    res.json({ 
+      success: true, 
+      kyc: kycDoc.data() 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+module.exports = router;</pre>
+            </div>
+        </div>
+
+        <h2>🎮 Step 7: Game Logic Routes</h2>
+        <div class="step">
+            <h3>Game Routes (routes/game.js):</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const express = require('express');
+const router = express.Router();
+const { db, admin } = require('../config/firebase');
+
+// Place Bet
+router.post('/bet', async (req, res) => {
+  try {
+    const { userId, gameType, betAmount, prediction } = req.body;
+    
+    // Check user balance
+    const userDoc = await db.collection('users').doc(userId).get();
+    const user = userDoc.data();
+    
+    if (user.balance < betAmount) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Insufficient balance' 
+      });
+    }
+    
+    // Deduct bet amount
+    await userDoc.ref.update({
+      balance: admin.firestore.FieldValue.increment(-betAmount)
+    });
+    
+    // Generate game result
+    const result = generateGameResult(gameType, prediction);
+    const won = result.won;
+    const winAmount = won ? betAmount * result.multiplier : 0;
+    
+    // If won, add winnings
+    if (won) {
+      await userDoc.ref.update({
+        balance: admin.firestore.FieldValue.increment(winAmount)
+      });
+    }
+    
+    // Save game record
+    await db.collection('games').add({
+      userId,
+      gameType,
+      betAmount,
+      winAmount,
+      prediction,
+      result: result.outcome,
+      won,
+      timestamp: new Date()
+    });
+    
+    // Save transaction
+    await db.collection('transactions').add({
+      userId,
+      type: won ? 'win' : 'bet',
+      amount: won ? winAmount : -betAmount,
+      gameType,
+      status: 'completed',
+      timestamp: new Date()
+    });
+    
+    res.json({ 
+      success: true, 
+      won, 
+      result: result.outcome,
+      winAmount,
+      newBalance: user.balance - betAmount + winAmount
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Game Result Generator
+function generateGameResult(gameType, prediction) {
+  switch(gameType) {
+    case 'color':
+      const colors = ['red', 'green', 'violet'];
+      const outcome = colors[Math.floor(Math.random() * colors.length)];
+      return {
+        won: outcome === prediction,
+        multiplier: 2,
+        outcome
+      };
+    
+    case 'dice':
+      const dice1 = Math.floor(Math.random() * 6) + 1;
+      const dice2 = Math.floor(Math.random() * 6) + 1;
+      const total = dice1 + dice2;
+      let won = false;
+      let multiplier = 2;
+      
+      if (prediction === 'low' && total <= 6) won = true;
+      if (prediction === 'high' && total >= 8) won = true;
+      if (prediction === 'seven' && total === 7) {
+        won = true;
+        multiplier = 3;
+      }
+      
+      return { won, multiplier, outcome: { dice1, dice2, total } };
+    
+    case 'coin':
+      const coinResult = Math.random() < 0.5 ? 'heads' : 'tails';
+      return {
+        won: coinResult === prediction,
+        multiplier: 2,
+        outcome: coinResult
+      };
+    
+    case 'number':
+      const number = Math.floor(Math.random() * 36) + 1;
+      return {
+        won: number === parseInt(prediction),
+        multiplier: 35,
+        outcome: number
+      };
+    
+    default:
+      return { won: false, multiplier: 0, outcome: null };
+  }
+}
+
+// Get Game History
+router.get('/history/:userId', async (req, res) => {
+  try {
+    const gamesSnapshot = await db.collection('games')
+      .where('userId', '==', req.params.userId)
+      .orderBy('timestamp', 'desc')
+      .limit(50)
+      .get();
+    
+    const games = gamesSnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+    
+    res.json({ success: true, games });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+module.exports = router;</pre>
+            </div>
+        </div>
+
+        <h2>🖥️ Step 8: Main Server File</h2>
+        <div class="step">
+            <h3>Server.js:</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+const express = require('express');
+const cors = require('cors');
+require('dotenv').config();
+
+const app = express();
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/payment', require('./routes/payment'));
+app.use('/api/game', require('./routes/game'));
+app.use('/api/kyc', require('./routes/kyc'));
+
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', message: '567R Gaming API is running' });
+});
+
+// Error handling
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ 
+    success: false, 
+    message: 'Something went wrong!' 
+  });
+});
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`🎮 567R Gaming Backend is live!`);
+});
+
+module.exports = app;</pre>
+            </div>
+        </div>
+
+        <h2>🔑 Step 9: Environment Variables</h2>
+        <div class="step">
+            <h3>Create .env file:</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+# Server
+PORT=5000
+NODE_ENV=development
+
+# JWT
+JWT_SECRET=your_super_secret_jwt_key_change_this
+
+# Razorpay
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+RAZORPAY_ACCOUNT_NUMBER=your_razorpay_account_number
+
+# PayPal
+PAYPAL_CLIENT_ID=your_paypal_client_id
+PAYPAL_CLIENT_SECRET=your_paypal_client_secret
+
+# Cloudinary (for KYC documents)
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+
+# Email (for notifications)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASSWORD=your_app_password</pre>
+            </div>
+        </div>
+
+        <h2>🚀 Step 10: Deploy Backend</h2>
+        <div class="step">
+            <h3>Deployment Options:</h3>
+            
+            <h3>Option 1: Heroku (Recommended)</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+# Install Heroku CLI
+# Then run:
+
+heroku login
+heroku create 567r-gaming-api
+git init
+git add .
+git commit -m "Initial backend deployment"
+git push heroku main
+
+# Set environment variables
+heroku config:set JWT_SECRET=your_secret
+heroku config:set RAZORPAY_KEY_ID=your_key
+# ... set all other env variables</pre>
+            </div>
+
+            <h3>Option 2: Railway</h3>
+            <ol>
+                <li>Go to <a href="https://railway.app" style="color: #38ef7d;">railway.app</a></li>
+                <li>Connect GitHub repository</li>
+                <li>Add environment variables</li>
+                <li>Deploy automatically</li>
+            </ol>
+
+            <h3>Option 3: DigitalOcean</h3>
+            <ol>
+                <li>Create Droplet (Ubuntu)</li>
+                <li>Install Node.js and PM2</li>
+                <li>Clone repository</li>
+                <li>Run with PM2: <code>pm2 start server.js</code></li>
+            </ol>
+        </div>
+
+        <h2>🔗 Step 11: Connect Frontend to Backend</h2>
+        <div class="step">
+            <h3>Update your frontend code:</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <pre>
+// Add this to your frontend JavaScript
+
+const API_URL = 'https://your-backend-url.herokuapp.com/api';
+
+// User Registration
+async function handleSignup() {
+  const name = document.getElementById('signupName').value;
+  const email = document.getElementById('signupEmail').value;
+  const phone = document.getElementById('signupPhone').value;
+  const password = document.getElementById('signupPassword').value;
+  
+  const response = await fetch(`${API_URL}/auth/signup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, phone, password })
+  });
+  
+  const data = await response.json();
+  
+  if (data.success) {
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('userId', data.userId);
+    alert('Account created successfully!');
+    closeModal('authModal');
+    loadUserProfile();
+  } else {
+    alert(data.message);
+  }
+}
+
+// User Login
+async function handleLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  
+  const response = await fetch(`${API_URL}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+  
+  const data = await response.json();
+  
+  if (data.success) {
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('userId', data.userId);
+    balance = data.user.balance;
+    updateBalance(0);
+    alert('Login successful!');
+    closeModal('authModal');
+  } else {
+    alert(data.message);
+  }
+}
+
+// Create Razorpay Order
+async function processDeposit() {
+  const amount = parseInt(document.getElementById('depositAmount').value);
+  const userId = localStorage.getItem('userId');
+  
+  if (!userId) {
+    alert('Please login first');
+    return;
+  }
+  
+  // Create order
+  const response = await fetch(`${API_URL}/payment/create-order`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ amount, userId })
+  });
+  
+  const data = await response.json();
+  
+  if (data.success) {
+    // Open Razorpay checkout
+    const options = {
+      key: 'YOUR_RAZORPAY_KEY_ID',
+      amount: amount * 100,
+      currency: 'INR',
+      name: '567R Gaming',
+      description: 'Deposit to wallet',
+      order_id: data.order.id,
+      handler: async function(response) {
+        // Verify payment
+        const verifyResponse = await fetch(`${API_URL}/payment/verify-payment`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId: data.order.id,
+            paymentId: response.razorpay_payment_id,
+            signature: response.razorpay_signature,
+            userId
+          })
+        });
+        
+        const verifyData = await verifyResponse.json();
+        
+        if (verifyData.success) {
+          updateBalance(amount);
+          alert('Payment successful!');
+          closeModal('paymentModal');
+        }
+      }
+    };
+    
+    const rzp = new Razorpay(options);
+    rzp.open();
+  }
+}
+
+// Place Bet
+async function playColor(color) {
+  const bet = parseInt(document.getElementById('colorBet').value);
+  const userId = localStorage.getItem('userId');
+  
+  if (!userId) {
+    alert('Please login first');
+    return;
+  }
+  
+  const response = await fetch(`${API_URL}/game/bet`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      userId,
+      gameType: 'color',
+      betAmount: bet,
+      prediction: color
+    })
+  });
+  
+  const data = await response.json();
+  
+  if (data.success) {
+    balance = data.newBalance;
+    updateBalance(0);
+    
+    const resultDiv = document.getElementById('colorResult');
+    
+    if (data.won) {
+      resultDiv.className = 'result win';
+      resultDiv.innerHTML = `🎉 YOU WIN!<br>Result: ${data.result.toUpperCase()}<br>Won: ₹${data.winAmount.toLocaleString()}`;
+      updateStats(true, data.winAmount - bet);
+    } else {
+      resultDiv.className = 'result lose';
+      resultDiv.innerHTML = `😢 YOU LOSE!<br>Result: ${data.result.toUpperCase()}<br>Lost: ₹${bet.toLocaleString()}`;
+      updateStats(false, -bet);
+    }
+  } else {
+    alert(data.message);
+  }
+}</pre>
+            </div>
+
+            <div class="warning">
+                <h3>⚠️ Important: Add Razorpay Script</h3>
+                <p>Add this script tag to your HTML head:</p>
+                <div class="code-block">
+                    <pre>&lt;script src="https://checkout.razorpay.com/v1/checkout.js"&gt;&lt;/script&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+        <h2>⚖️ Step 12: Legal Compliance</h2>
+        <div class="step">
+            <h3>Required Legal Documents:</h3>
+            <ol>
+                <li><strong>Gaming License</strong>
+                    <ul>
+                        <li>Apply for license from your state gaming authority</li>
+                        <li>Cost: ₹50,000 - ₹5,00,000 depending on state</li>
+                        <li>Processing time: 2-6 months</li>
+                    </ul>
+                </li>
+                <li><strong>Terms & Conditions</strong>
+                    <ul>
+                        <li>User agreement</li>
+                        <li>Game rules</li>
+                        <li>Payment terms</li>
+                        <li>Dispute resolution</li>
+                    </ul>
+                </li>
+                <li><strong>Privacy Policy</strong>
+                    <ul>
+                        <li>Data collection</li>
+                        <li>Data usage</li>
+                        <li>User rights</li>
+                        <li>GDPR compliance</li>
+                    </ul>
+                </li>
+                <li><strong>Responsible Gaming Policy</strong>
+                    <ul>
+                        <li>Age verification (18+)</li>
+                        <li>Self-exclusion options</li>
+                        <li>Deposit limits</li>
+                        <li>Addiction helpline</li>
+                    </ul>
+                </li>
+                <li><strong>GST Registration</strong>
+                    <ul>
+                        <li>28% GST on gaming revenue</li>
+                        <li>Monthly GST filing</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <div class="warning">
+                <h3>⚠️ Legal Warning</h3>
+                <p>Real-money gaming is regulated differently in each Indian state. Some states prohibit it entirely. Consult with a gaming lawyer before launching. Penalties for operating without proper licenses can include:</p>
+                <ul>
+                    <li>Heavy fines (₹10 lakhs+)</li>
+                    <li>Criminal prosecution</li>
+                    <li>Platform shutdown</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>📊 Step 13: Admin Dashboard</h2>
+        <div class="step">
+            <h3>Admin Features to Implement:</h3>
+            <ul class="checklist">
+                <li>User Management (view, block, verify)</li>
+                <li>Transaction Monitoring</li>
+                <li>KYC Verification Panel</li>
+                <li>Game Analytics</li>
+                <li>Revenue Reports</li>
+                <li>Withdrawal Approvals</li>
+                <li>Fraud Detection</li>
+                <li>Customer Support Tickets</li>
+            </ul>
+
+            <p>Create a separate admin panel at <code>/admin</code> route with authentication.</p>
+        </div>
+
+        <h2>🔒 Step 14: Security Best Practices</h2>
+        <div class="step">
+            <ul class="checklist">
+                <li>Use HTTPS (SSL certificate)</li>
+                <li>Implement rate limiting</li>
+                <li>Add CAPTCHA on forms</li>
+                <li>Enable 2FA for withdrawals</li>
+                <li>Encrypt sensitive data</li>
+                <li>Regular security audits</li>
+                <li>DDoS protection (Cloudflare)</li>
+                <li>Input validation & sanitization</li>
+                <li>SQL injection prevention</li>
+                <li>XSS protection</li>
+            </ul>
+        </div>
+
+        <h2>📈 Step 15: Testing</h2>
+        <div class="step">
+            <h3>Test Checklist:</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Test Cases</th>
+                </tr>
+                <tr>
+                    <td>Registration</td>
+                    <td>Valid/invalid emails, duplicate accounts, password strength</td>
+                </tr>
+                <tr>
+                    <td>Login</td>
+                    <td>Correct/incorrect credentials, session management</td>
+                </tr>
+                <tr>
+                    <td>Deposits</td>
+                    <td>Razorpay test mode, PayPal sandbox, balance update</td>
+                </tr>
+                <tr>
+                    <td>Withdrawals</td>
+                    <td>Insufficient balance, KYC check, payout processing</td>
+                </tr>
+                <tr>
+                    <td>Games</td>
+                    <td>Bet validation, result generation, balance deduction</td>
+                </tr>
+                <tr>
+                    <td>KYC</td>
+                    <td>Document upload, verification flow, status updates</td>
+                </tr>
+            </table>
+
+            <h3>Use Test Credentials:</h3>
+            <div class="info">
+                <strong>Razorpay Test Cards:</strong><br>
+                Card: 4111 1111 1111 1111<br>
+                CVV: Any 3 digits<br>
+                Expiry: Any future date<br><br>
+                
+                <strong>PayPal Sandbox:</strong><br>
+                Use PayPal sandbox accounts for testing
+            </div>
+        </div>
+
+        <h2>🎯 Final Checklist</h2>
+        <div class="success">
+            <ul class="checklist">
+                <li>Node.js backend deployed</li>
+                <li>Firebase database configured</li>
+                <li>Razorpay integration working</li>
+                <li>PayPal integration working</li>
+                <li>User authentication functional</li>
+                <li>KYC system implemented</li>
+                <li>Game logic tested</li>
+                <li>Frontend connected to backend</li>
+                <li>Security measures in place</li>
+                <li>Legal documents prepared</li>
+                <li>Gaming license applied</li>
+                <li>Admin dashboard created</li>
+                <li>Testing completed</li>
+                <li>SSL certificate installed</li>
+                <li>Domain configured</li>
+            </ul>
+        </div>
+
+        <h2>💰 Revenue Model</h2>
+        <div class="step">
+            <h3>How You Make Money:</h3>
+            <ol>
+                <li><strong>House Edge</strong>
+                    <ul>
+                        <li>Set game odds slightly in your favor</li>
+                        <li>Example: Color game pays 1.95x instead of 2x</li>
+                        <li>5% house edge = 5% of all bets is profit</li>
+                    </ul>
+                </li>
+                <li><strong>Transaction Fees</strong>
+                    <ul>
+                        <li>Charge 2-5% on withdrawals</li>
+                        <li>Minimum withdrawal amount</li>
+                    </ul>
+                </li>
+                <li><strong>Premium Features</strong>
+                    <ul>
+                        <li>VIP membership</li>
+                        <li>Higher betting limits</li>
+                        <li>Exclusive games</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Projected Revenue (Example):</h3>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Daily Active Users</td>
+                    <td>1,000</td>
+                </tr>
+                <tr>
+                    <td>Average Bet per User</td>
+                    <td>₹500</td>
+                </tr>
+                <tr>
+                    <td>Total Daily Bets</td>
+                    <td>₹5,00,000</td>
+                </tr>
+                <tr>
+                    <td>House Edge (5%)</td>
+                    <td>₹25,000/day</td>
+                </tr>
+                <tr>
+                    <td>Monthly Revenue</td>
+                    <td>₹7,50,000</td>
+                </tr>
+                <tr>
+                    <td>Annual Revenue</td>
+                    <td>₹90,00,000</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>📞 Support & Resources</h2>
+        <div class="info">
+            <h3>Useful Links:</h3>
+            <ul>
+                <li><a href="https://firebase.google.com/docs" style="color: #38ef7d;">Firebase Documentation</a></li>
+                <li><a href="https://razorpay.com/docs" style="color: #38ef7d;">Razorpay API Docs</a></li>
+                <li><a href="https://developer.paypal.com" style="color: #38ef7d;">PayPal Developer Docs</a></li>
+                <li><a href="https://nodejs.org/docs" style="color: #38ef7d;">Node.js Documentation</a></li>
+            </ul>
+
+            <h3>Need Help?</h3>
+            <p>For implementation support, contact a developer or use platforms like:</p>
+            <ul>
+                <li>Upwork</li>
+                <li>Fiverr</li>
+                <li>Freelancer</li>
+            </ul>
+        </div>
+
+        <div class="success" style="text-align: center; margin-top: 50px;">
+            <h2>🎉 Congratulations!</h2>
+            <p style="font-size: 18px; margin: 20px 0;">You now have a complete blueprint to build a real-money gaming platform!</p>
+            <p>Follow each step carefully, test thoroughly, and ensure legal compliance before launching.</p>
+            <br>
+            <a href="https://shopify2025ecommerce-rgb.github.io/567r-gaming-platform/" class="btn">View Live Frontend</a>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.nextElementSibling;
+            const code = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                button.style.background = '#2dd36f';
+                
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                    button.style.background = '#38ef7d';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
